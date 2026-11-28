@@ -184,25 +184,46 @@ cd CareerCompass
 python -m venv .venv
 ```
 
-Activate the environment:
+Activate the environment in your shell.
+
+**Windows PowerShell**
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+If PowerShell blocks script execution, use `.\.venv\Scripts\python.exe` in
+place of `python` in the remaining commands.
+
+**macOS and Linux**
 
 ```bash
-# Windows
-.venv\Scripts\activate
-
-# macOS / Linux
 source .venv/bin/activate
 ```
 
 ### 2. Install dependencies
 
 ```bash
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 ```
 
 ### 3. Configure credentials
 
-Copy `.env.example` to `.env` and provide:
+Create `.env` in the repository root.
+
+**Windows PowerShell**
+
+```powershell
+Copy-Item .env.example .env
+```
+
+**macOS and Linux**
+
+```bash
+cp .env.example .env
+```
+
+Open `.env` and replace the placeholders with your own credentials.
 
 ```dotenv
 DISCORD_TOKEN=your_discord_bot_token
